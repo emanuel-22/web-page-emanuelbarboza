@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 
 const ParticlesBackground = dynamic(
@@ -15,6 +16,54 @@ interface HeroProps {
   headline?: string;
 }
 
+/**
+ * A short, muted, looping clip of Emanuel: a "living portrait". It only
+ * starts playing on the client and never for visitors who ask for reduced
+ * motion — they (and anyone before hydration) see the poster frame.
+ */
+function HeroPortrait() {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (reduce.matches) video.pause();
+      else video.play().catch(() => {
+        // Autoplay can be blocked (e.g. data saver): the poster stays.
+      });
+    };
+    sync();
+    reduce.addEventListener("change", sync);
+    return () => reduce.removeEventListener("change", sync);
+  }, []);
+
+  return (
+    <div
+      className="animate-fade-in-up relative mx-auto w-40 shrink-0 sm:w-48 lg:mx-0 lg:w-72 xl:w-80"
+      style={{ animationDelay: "200ms" }}
+    >
+      <div className="overflow-hidden rounded-3xl border border-border bg-muted shadow-2xl shadow-black/20">
+        <video
+          ref={ref}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/hero/hero-poster.webp"
+          // Decorative: the name is already in the <h1> next to it.
+          aria-hidden
+          className="aspect-4/5 w-full object-cover"
+        >
+          <source src="/hero/hero.webm" type="video/webm" />
+          <source src="/hero/hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  );
+}
+
 export function Hero({ name, headline }: HeroProps) {
   return (
     <section
@@ -25,10 +74,12 @@ export function Hero({ name, headline }: HeroProps) {
         <ParticlesBackground />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6">
-        <div className="mx-auto max-w-3xl space-y-6 text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-4 py-24 sm:px-6 lg:flex-row-reverse lg:justify-between lg:gap-12 lg:py-0">
+        <HeroPortrait />
+
+        <div className="mx-auto max-w-3xl space-y-6 text-center lg:mx-0 lg:text-left">
           <h1
-            className="animate-fade-in-up relative text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl"
+            className="animate-fade-in-up relative text-5xl font-bold tracking-tight sm:text-6xl lg:text-6xl xl:text-7xl"
             style={{ animationDelay: "0ms" }}
           >
             <span className="relative inline-block">
