@@ -9,6 +9,7 @@ import { ExperienceSection } from "@/components/profile/experience";
 import { FormationSection } from "@/components/profile/formation";
 import { PublicationsSection } from "@/components/profile/publications";
 import { ContactSection } from "@/components/profile/contact";
+import { TestimonialsSection } from "@/components/profile/testimonials";
 import { SiteNav, type NavItem } from "@/components/shared/site-nav";
 import { profiles } from "@/data/profiles";
 import { certifications } from "@/data/certifications";
@@ -32,7 +33,7 @@ export function ProfilePage() {
     render: (index: number) => React.ReactNode;
   }[] = [
     {
-      id: "about",
+      id: "sobre-mi",
       label: t.about.title,
       show: Boolean(profile.about),
       render: (i) => (
@@ -46,26 +47,26 @@ export function ProfilePage() {
       ),
     },
     {
-      id: "experience",
+      id: "experiencia",
       label: t.experience.title,
       show: Boolean(profile.work?.length),
       render: (i) => <ExperienceSection work={profile.work} index={i} />,
     },
     {
-      id: "services",
+      id: "servicios",
       label: t.services.title,
       show: Boolean(profile.services?.length),
       render: (i) => <ServicesSection services={profile.services} index={i} />,
     },
     {
-      id: "skills",
+      id: "habilidades",
       label: t.skills.title,
       show: Boolean(profile.skills?.length),
       render: (i) => <SkillsSection skills={profile.skills} index={i} />,
     },
     {
-      id: "comunidad-eventos",
-      label: t.communityEvents.title,
+      id: "comunidad",
+      label: t.communityEvents.navLabel,
       show: Boolean(profile.talks?.length || profile.communities?.length),
       render: (i) => (
         <CommunityEventsSection
@@ -88,15 +89,31 @@ export function ProfilePage() {
       ),
     },
     {
-      id: "publications",
+      id: "publicaciones",
       label: t.publications.title,
       show: Boolean(profile.publications?.length),
       render: (i) => (
-        <PublicationsSection publications={profile.publications} index={i} />
+        <PublicationsSection
+          publications={profile.publications}
+          contact={profile.contact}
+          index={i}
+        />
       ),
     },
     {
-      id: "contact",
+      id: "recomendaciones",
+      label: t.testimonials.title,
+      show: Boolean(profile.testimonials?.length),
+      render: (i) => (
+        <TestimonialsSection
+          testimonials={profile.testimonials}
+          contact={profile.contact}
+          index={i}
+        />
+      ),
+    },
+    {
+      id: "contacto",
       label: t.contact.title,
       show: Boolean(profile.contact?.length),
       render: (i) => <ContactSection contact={profile.contact} index={i} />,

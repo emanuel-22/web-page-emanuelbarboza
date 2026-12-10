@@ -37,6 +37,7 @@ export function EducationBlock({ education }: EducationBlockProps) {
                   src={edu.logo}
                   alt={edu.school}
                   fill
+                  sizes="80px"
                   className="object-contain p-2"
                 />
               </div>

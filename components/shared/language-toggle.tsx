@@ -18,7 +18,9 @@ export function LanguageToggle() {
       className="gap-1.5"
     >
       <Languages className="h-4 w-4" />
-      {t.switchTo}
+      {/* Short code on small phones, so the header fits on one line. */}
+      <span className="sm:hidden">{t.switchToShort}</span>
+      <span className="hidden sm:inline">{t.switchTo}</span>
     </Button>
   );
 }

@@ -7,6 +7,7 @@ import { Metadata } from "next";
 import { BASE_URL } from "@/lib/env";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_LOCALE } from "@/lib/seo";
 import { profile } from "@/data/profile";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -75,7 +76,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark scroll-smooth">
+    // "dark" is the server-rendered default; the inline script swaps it for
+    // the visitor's saved or OS preference before first paint.
+    <html lang="es" className="dark scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-background text-foreground antialiased`}
       >

@@ -18,7 +18,7 @@ interface HeroProps {
 export function Hero({ name, headline }: HeroProps) {
   return (
     <section
-      id="top"
+      id="inicio"
       className="relative flex min-h-screen items-center overflow-hidden bg-background"
     >
       <div className="absolute inset-0 z-0">

@@ -19,7 +19,7 @@ export function ExperiencePageContent() {
     <>
       <DetailPageHeader
         name={profile.person.name}
-        backHref="/#experience"
+        backHref="/#experiencia"
         backLabel={t.backLink}
       />
       <div className="h-16" aria-hidden="true" />

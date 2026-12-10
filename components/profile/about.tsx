@@ -34,7 +34,7 @@ export function AboutSection({
   const socials = contact?.filter((item) => item.type === "social" && item.url) ?? [];
 
   return (
-    <Section id="about" index={index} title={dictionary[locale].sections.about.title}>
+    <Section id="sobre-mi" index={index} title={dictionary[locale].sections.about.title}>
       <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-center md:gap-16">
         <Reveal direction="left" className="space-y-4">
           {paragraphs.map((paragraph, i) => (

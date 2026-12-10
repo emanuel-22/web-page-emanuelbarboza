@@ -53,6 +53,7 @@ import {
   SiJira,
   SiApache,
   SiStimulus,
+  SiHotwire,
   SiPlatzi,
   SiGooglescholar,
   SiResearchgate,
@@ -85,6 +86,7 @@ import { IconBaseProps, IconType } from "react-icons";
 import { ComponentType } from "react";
 import { TbApi } from "react-icons/tb";
 import { DiJava, DiScrum } from "react-icons/di";
+import { VscAzure } from "react-icons/vsc";
 import { captialize } from "@/lib/string";
 
 export type IconComponent = ComponentType<IconBaseProps>;
@@ -168,6 +170,8 @@ const iconsBase: Record<string, IconType> = {
   Jira: SiJira,
   Apache: SiApache,
   Stimulus: SiStimulus,
+  TurboRails: SiHotwire,
+  Azure: VscAzure,
 
   // Others
   Scrum: DiScrum,

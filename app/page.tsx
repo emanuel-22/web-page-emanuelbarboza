@@ -12,6 +12,28 @@ export const metadata: Metadata = {
   ],
 };
 
+// Roles where Emanuel was in the audience rather than on stage: those events
+// don't belong under `performerIn`.
+const NON_PERFORMER_ROLES = /^(asistente|participante)$/i;
+
+const absoluteUrl = (path?: string) =>
+  path ? (path.startsWith("http") ? path : `${BASE_URL}${path}`) : undefined;
+
+function talksJsonLd() {
+  return (profile.talks ?? [])
+    .filter((talk) => !NON_PERFORMER_ROLES.test(talk.role?.trim() ?? ""))
+    .map((talk) => ({
+      "@type": "Event",
+      name: talk.title,
+      description: talk.description,
+      // Bare years ("2024") aren't useful dates for search engines.
+      startDate: talk.date && /^\d{4}-\d{2}/.test(talk.date) ? talk.date : undefined,
+      url: talk.url,
+      image: absoluteUrl(talk.image),
+      superEvent: { "@type": "Event", name: talk.event },
+    }));
+}
+
 function PersonJsonLd() {
   const sameAs = (profile.contact ?? [])
     .filter((c) => c.type === "social" && c.url)
@@ -29,12 +51,16 @@ function PersonJsonLd() {
       : undefined,
     knowsAbout: profile.skills?.map((skill) => skill.text),
     sameAs,
+    performerIn: talksJsonLd(),
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{
+        // Escape "<" so no string in the data can close the script tag.
+        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }

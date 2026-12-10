@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { captialize } from "@/lib/string";
 import { useLanguage } from "@/components/shared/language-provider";
 import { dictionary } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 interface ContactSectionProps {
   contact?: Contact;
@@ -29,20 +30,25 @@ export function ContactSection({ contact, index }: ContactSectionProps) {
 
   return (
     <Section
-      id="contact"
+      id="contacto"
       index={index}
       title={t.title}
       description={t.description}
     >
-      <div className="mx-auto grid max-w-md gap-3">
+      <div className="mx-auto grid max-w-xl gap-3 sm:grid-cols-2">
         {contact
-          .filter((item) => item.type === "primary")
+          .filter((item) => item.type === "primary" || item.featured)
+          // Email first, then the rest in data order.
+          .sort((a, b) => Number(b.network === "Email") - Number(a.network === "Email"))
           .map((item, index) => {
             const Icon = Icons[item.network];
             return (
               <div
                 key={index}
-                className="flex items-center gap-2 rounded-lg border"
+                className={cn(
+                  "flex min-w-0 items-center gap-2 rounded-lg border",
+                  item.network === "Email" && "sm:col-span-2"
+                )}
               >
                 {item.url ? (
                   <Button
@@ -72,7 +78,7 @@ export function ContactSection({ contact, index }: ContactSectionProps) {
                     className="group h-auto flex-1 justify-between border-0 p-4 cursor-pointer"
                     onClick={() => handleCopy(item.network, item.username!)}
                   >
-                    <div className="flex gap-3">
+                    <div className="flex min-w-0 gap-3">
                       <Icon className="h-8! w-8! shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" />
                       <div className="flex flex-col items-start gap-0.5 overflow-hidden">
                         <span className="text-xs font-medium text-muted-foreground">

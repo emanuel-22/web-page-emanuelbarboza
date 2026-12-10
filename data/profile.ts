@@ -32,6 +32,14 @@ export const profile: Profile = {
       username: "emabarboza",
       url: "https://www.linkedin.com/in/emabarboza/",
       type: "social",
+      featured: true,
+    },
+    {
+      icon: "WhatsApp",
+      network: "WhatsApp",
+      username: "Mensaje directo",
+      url: "https://api.whatsapp.com/send/?phone=5493874659911&text&type=phone_number&app_absent=0",
+      type: "primary",
     },
     {
       icon: "X",
@@ -65,9 +73,9 @@ export const profile: Profile = {
 
   about: {
     bio: [
-      "Mi nombre es Emanuel Barboza, oriundo de Salta, Argentina. Soy graduado de la carrera Licenciatura en Análisis de Sistemas en la Universidad Nacional de Salta (UNSa). Mis comienzos en el mundo laboral fueron como auxiliar docente y becario de investigación EVC por la CIN (Consejo Interuniversitario Nacional). A lo largo de los años fui combinando distintas áreas que hoy forman parte de mi perfil: desarrollo de software, gestión de proyectos, agilidad e ingeniería de software. En este último tiempo, también empecé a profundizar en IA aplicada y en las posibilidades que abre para transformar la forma en que desarrollamos productos, tomamos decisiones y trabajamos en equipo. Es por ello que mi experiencia combina una mirada técnica con prácticas de gestión y mejora continua.",
-      "Actualmente estoy finalizando una Maestría en Ingeniería de Software en la Universidad Nacional de La Plata (UNLP). Mi trabajo de investigación se centra en la deuda técnica en entornos ágiles, especialmente en su identificación, comunicación, priorización y gestión, además de explorar el impacto de la IA generativa en la ingeniería de software.",
-      "En lo profesional, participé en el desarrollo y evolución de sistemas de software, trabajando con equipos multidisciplinarios y combinando la parte técnica con la coordinación, la mejora continua y la gestión. He trabajado principalmente con tecnologías como PHP, JavaScript, TypeScript, Python, Java, Ruby, bases de datos relacionales y no relacionales, Docker y arquitecturas web. Además, disfruto mucho compartir lo que voy aprendiendo y escuchar experiencia de otros profesionales. Por eso también participo en actividades de docencia, charlas y comunidades. Me interesa seguir construyendo proyectos en los que pueda conectar estas distintas miradas: tecnología, personas, gestión y aprendizaje continuo.",
+      "Soy Licenciado en Análisis de Sistemas por la Universidad Nacional de Salta (UNSa), Argentina. Inicié mi trayectoria como auxiliar docente y becario de investigación EVC del Consejo Interuniversitario Nacional (CIN) y, desde entonces, he integrado el desarrollo de software, la gestión de proyectos, la agilidad y la ingeniería de software. En los últimos años profundicé en la inteligencia artificial aplicada y en su potencial para transformar la manera en que se desarrollan productos, se toman decisiones y se trabaja en equipo.",
+      "Actualmente curso la etapa final de la Maestría en Ingeniería de Software en la Universidad Nacional de La Plata (UNLP). Mi investigación se centra en la deuda técnica en entornos ágiles —su identificación, comunicación, priorización y gestión— y en el impacto de la IA generativa en la ingeniería de software.",
+      "En el ámbito profesional, he participado en el desarrollo y la evolución de sistemas de software junto a equipos multidisciplinarios, articulando la dimensión técnica con la coordinación, la gestión y la mejora continua. He trabajado principalmente con PHP, JavaScript, TypeScript, Python, Java y Ruby, bases de datos relacionales y no relacionales, Docker y arquitecturas web. Complemento esta labor con la docencia universitaria, la participación como speaker en eventos y el trabajo en comunidades, con el objetivo de conectar tecnología, personas, gestión y aprendizaje continuo.",
     ].join("\n\n"),
   },
 
@@ -191,7 +199,7 @@ export const profile: Profile = {
       date: "2026-07",
       description:
         "Webinar sobre cómo aplicar prompt engineering en equipos ágiles para potenciar el trabajo diario con IA generativa.",
-      image: "/events/cha_prompt.jpeg",
+      image: "/events/cha_prompt.webp",
       url: "https://prezi.com/view/yFho4OfruCqhANz90pBG/?referral_token=yPOKgglnB3FN",
     },
     {
@@ -202,7 +210,7 @@ export const profile: Profile = {
       date: "2026-08",
       description:
         "Charla sobre si seguimos siendo ágiles cuando dejamos de entender lo que hacemos con equipos que desarrollan con IA generativa: deuda técnica, transparencia y adaptabilidad.",
-      image: "/events/cha_masrapidos.jpeg",
+      image: "/events/cha_masrapidos.webp",
       url: "https://lnkd.in/p/dJmjCg-b",
     },
     {
@@ -213,7 +221,7 @@ export const profile: Profile = {
       date: "2025-02",
       description:
         "Charla presentada en el evento por el 5.º aniversario de Scrum LATAM Comunidad.",
-      image: "/events/cha_aplicaciones.png",
+      image: "/events/cha_aplicaciones.webp",
       url: "https://www.youtube.com/watch?v=hEWu7mHaJoU&t=282s",
     },
     {
@@ -224,7 +232,7 @@ export const profile: Profile = {
       date: "2026-07",
       description:
         "Conversatorio transmitido por YouTube sobre IA, educación/idoneidad, agilidad y gestión organizacional, en torno a cómo incorporar IA sin perder criterio propio.",
-      image: "/events/cha_subetetren2.png",
+      image: "/events/cha_subetetren2.webp",
       url: "https://www.youtube.com/live/s4ndLzI_NyA?si=fKcxeIunoXPy5X9D",
     },
     {
@@ -235,7 +243,7 @@ export const profile: Profile = {
       date: "2026-08",
       description:
         "Conversatorio transmitido por YouTube sobre IA en desarrollo de software, equipos aumentados, agilidad, talento, agentes autónomos, productividad y deuda técnica.",
-      image: "/events/cha_subetetren4.png",
+      image: "/events/cha_subetetren4.webp",
       url: "https://www.youtube.com/live/Ly2iReQffcY?si=rCjDkVM1N2WcBE-M",
     },
     {
@@ -245,7 +253,7 @@ export const profile: Profile = {
       role: "Expositor",
       description:
         "Encuentro con estudiantes ingresantes de la Licenciatura en Análisis de Sistemas y la Tecnicatura en Programación de la UNSA.",
-      image: "/events/cha_ingresantes.png",
+      image: "/events/cha_ingresantes.webp",
       url: "https://www.youtube.com/live/Re_MMj9RLiI",
     },
     {
@@ -255,7 +263,7 @@ export const profile: Profile = {
       role: "Speaker",
       description:
         "Charla en vivo sobre cómo llevar el backlog de la teoría a la práctica en equipos ágiles.",
-      image: "/events/cha_red4patas.png",
+      image: "/events/cha_red4patas.webp",
       url: "https://www.youtube.com/live/I_hcpoE4ObY?si=GMleVe8oioi1osC4",
     },
     {
@@ -266,7 +274,7 @@ export const profile: Profile = {
       date: "2026-08",
       description:
         "Como participante de Ágiles Argentina, propuse un conversatorio sobre deuda cognitiva en entornos ágiles.",
-      image: "/events/cha_agiles.png",
+      image: "/events/cha_agiles.webp",
       url: "https://lnkd.in/p/djSVwiWB",
     },
     {
@@ -277,7 +285,7 @@ export const profile: Profile = {
       date: "2025-05",
       description:
         "Concurso que impulsa a emprendedores salteños a transformar sus ideas en negocios reales.",
-      image: "/events/cha_prendete.png",
+      image: "/events/cha_prendete.webp",
       url: "https://www.instagram.com/p/DKBJihzgX5u/",
     },
     {
@@ -288,7 +296,7 @@ export const profile: Profile = {
       date: "2024-10",
       description:
         "Presentado presencialmente en el Workshop de Ingeniería de Software del 30.º Congreso Argentino de Ciencias de la Computación. Distinguido como mejor expositor del primer día.",
-      image: "/events/cha_fracasos.png",
+      image: "/events/cha_fracasos.webp",
       url: "http://sedici.unlp.edu.ar/handle/10915/176524",
     },
     {
@@ -299,7 +307,7 @@ export const profile: Profile = {
       date: "2019-09",
       description:
         "Presentación de un trabajo sobre Content-Based Image Retrieval (CBIR) en el Simposio Argentino de Imágenes y Visión (SAIV), en el marco de las 48° Jornadas Argentinas de Informática (JAIIO), Salta.",
-      image: "/events/cha_jaiio.png",
+      image: "/events/cha_jaiio.webp",
       url: "https://www.researchgate.net/publication/343904548_Presentacion_de_Content_Based_Image_Retrieval_CBIR",
     },
     {
@@ -310,7 +318,7 @@ export const profile: Profile = {
       date: "2024",
       description:
         "Charla en el anfiteatro de la UNSA para estudiantes ingresantes, sobre qué hace un informático y los alcances de la carrera.",
-      image: "/events/cha_ingresantes2024.png",
+      image: "/events/cha_ingresantes2024.webp",
     },
     {
       title: "Colaborador en FLISoL 2025",
@@ -320,7 +328,7 @@ export const profile: Profile = {
       date: "2025",
       description:
         "Colaboración en la organización del Festival Latinoamericano de Instalación de Software Libre (FLISoL) 2025, evento que promueve el uso de software libre y de código abierto.",
-      image: "/events/cha_flisol.png",
+      image: "/events/cha_flisol.webp",
     },
   ],
 
@@ -628,49 +636,124 @@ export const profile: Profile = {
     },
   ],
 
-  // publications: [
-  //   {
-  //     title: "Modern React Patterns: Building Scalable Applications",
-  //     type: "blog",
-  //     date: "2024-09",
-  //     venue: "Dev.to",
-  //     url: "https://dev.to/alexchen/modern-react-patterns",
-  //   },
-  //   {
-  //     title: "TypeScript Best Practices for Large-Scale Applications",
-  //     type: "talk",
-  //     date: "2024-06",
-  //     venue: "ReactConf 2024",
-  //     url: "https://reactconf.com/2024/talks/typescript-best-practices",
-  //   },
-  //   {
-  //     title: "The Future of Web Performance",
-  //     type: "blog",
-  //     date: "2024-03",
-  //     venue: "CSS-Tricks",
-  //     url: "https://css-tricks.com/future-web-performance",
-  //   },
-  //   {
-  //     title: "Building Accessible React Components",
-  //     type: "paper",
-  //     date: "2023-11",
-  //     venue: "ACM Digital Library",
-  //     url: "https://dl.acm.org/doi/10.1145/accessible-react",
-  //   },
-  //   {
-  //     title: "Developer Experience: Why It Matters",
-  //     type: "talk",
-  //     date: "2023-08",
-  //     venue: "JSConf US 2023",
-  //     url: "https://jsconf.com/2023/talks/developer-experience",
-  //   },
-  //   {
-  //     title: "Micro-Frontends: A Practical Guide",
-  //     type: "blog",
-  //     date: "2023-05",
-  //     venue: "Medium",
-  //     url: "https://medium.com/@alexchen/micro-frontends-guide",
-  //   },
-  // ],
+  testimonials: [
+    {
+      quote:
+        "Ema tiene mucho entusiasmo, sabe gestionar, comunicar y orientar al equipo para poder brindarles la mejor alternativa posible dentro de un marco de agilidad. Se desempeña en Red4patas como Scrum Master y toma tareas del rol de Product Owner, comunicándose con el cliente y traduciendo los requerimientos y necesidades al equipo. No sólo es un excelente gestor y comunicador, sino que también destaca su personalidad abierta a recibir comentarios, críticas y oportunidades.",
+      name: "Sofía Baeza Brandauer",
+      role: "Product Owner · Líder de equipo en TecBA",
+      relation: "Ocupaba un cargo superior, sin supervisión directa",
+    },
+    {
+      quote:
+        "Trabajé con Emanuel durante varios años. Fui testigo de sus primeros pasos y de lo mucho que creció durante el tiempo que compartimos. Supo adaptarse al entorno de trabajo y exponer sus ideas con claridad. Siempre dispuesto a colaborar y a compartir sus conocimientos. Su compromiso con el constante aprendizaje es muy motivador.",
+      name: "Germán Martínez Moreno",
+      role: "Software Engineer · Ruby on Rails",
+      relation: "Supervisó directamente a Emanuel",
+    },
+    {
+      quote:
+        "Trabajé con Emanuel en un equipo donde se desempeñó como Scrum Master. Destaco su habilidad para crear un ambiente colaborativo, donde siempre hubo espacio para el diálogo y la reflexión. Su entusiasmo fue contagioso y una gran motivación para alcanzar nuestros objetivos. Hizo que la aplicación de SCRUM en el proyecto sea, además de beneficiosa, disfrutable.",
+      name: "Tatiana Gutiérrez",
+      role: "Software Developer en Quadion Technologies",
+      relation: "Trabajó con Emanuel en el mismo equipo",
+    },
+    {
+      quote:
+        "Formamos parte de un equipo multidisciplinario para un proyecto en MakisanTech. Nos introdujo al mundo de las metodologías ágiles, gestionando el equipo, haciéndonos reflexionar y facilitando la comunicación entre todos. Es una persona proactiva, responsable y con gran capacidad para guiar al equipo hacia los objetivos. Sin duda, un aporte fundamental para el éxito del proyecto.",
+      name: "Francisca Rodriguez Izaguirre",
+      role: "UX/UI Designer",
+      relation: "Trabajó con Emanuel en el mismo equipo",
+    },
+    {
+      quote:
+        "Emanuel es un profesional comprometido y proactivo, que combina una sólida formación técnica con habilidades de liderazgo colaborativo. Destacado Scrum Master, crea ambientes de trabajo positivos, fomenta el diálogo y motiva al equipo con entusiasmo y claridad. Su capacidad para compartir conocimientos, adaptarse a diferentes contextos y guiar equipos hacia objetivos comunes lo convierte en un referente valioso en cualquier proyecto.",
+      name: "Ezequiel Barricarte",
+      role: "UX Designer Team Lead",
+      relation: "Trabajó con Emanuel en el mismo equipo",
+    },
+    {
+      quote:
+        "Tuve el privilegio de colaborar con Emanuel en Nuntius IT como desarrolladores de software, y puedo afirmar con total seguridad que es un profesional sobresaliente. Emanuel se distingue por su responsabilidad, dedicación y un profundo dominio técnico. Su capacidad para trabajar en equipo es excepcional; siempre dispuesto a colaborar y compartir su experiencia, lo que ha sido fundamental para el éxito de nuestros proyectos. Además de sus sólidas habilidades técnicas, Emanuel es una persona íntegra y respetuosa, creando un ambiente de trabajo positivo y productivo. Lo recomiendo ampliamente como un valioso activo para cualquier equipo.",
+      name: "Daniel Alfredo Benavidez",
+      role: "Full Stack Developer · Ruby on Rails",
+      relation: "Trabajó con Emanuel en el mismo equipo",
+    },
+    {
+      quote:
+        "Tuve el placer de haber compartido grupo de trabajo con Emanuel, siendo él Scrum Master supo organizar el equipo y las tareas de una manera correcta, siempre teniendo en cuenta nuestras opiniones, aportando conceptos, ayudando a aplicarlos para que de esa manera logremos siempre nuestros objetivos. Sin duda es un gran profesional con el cual me gustaría volver a compartir equipo.",
+      name: "Cristian Martinez",
+      role: "Full Stack Developer · React · Java Spring Boot",
+      relation: "Trabajó con Emanuel en el mismo equipo",
+    },
+    {
+      quote:
+        "Emanuel es capaz de sacar cualquier proyecto a flote, su capacidad de gestión, de ayudar, de escuchar, y de tomar decisiones lo hacen un gran profesional.",
+      name: "Denis Franchini",
+      role: "Senior Frontend Engineer",
+      relation: "Trabajó con Emanuel en otro equipo",
+    },
+  ],
+
+  publications: [
+    {
+      title: "Razones de Fracaso de Proyectos de Software: un Mapeo Sistemático",
+      type: "conference",
+      date: "2024",
+      venue: "XXX Congreso Argentino de Ciencias de la Computación (CACIC 2024), La Plata",
+      authors: ["H. E. Barboza", "J. Balas", "R. L. Antonelli", "P. J. Thomas"],
+      note: "Mejor expositor del primer día",
+      url: "http://sedici.unlp.edu.ar/handle/10915/176524",
+    },
+    {
+      title: "End-to-end platform evaluation for Spanish Handwritten Text Recognition",
+      type: "journal",
+      date: "2021",
+      venue: "Ciencia y Tecnología, pp. 81–95",
+      authors: ["E. Xamena", "H. E. Barboza", "C. I. Orozco"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:d1gkVwhDpl0C",
+    },
+    {
+      title: "Evaluación de una plataforma completa para reconocimiento de textos manuscritos en español",
+      type: "journal",
+      date: "2021",
+      venue: "Ciencia y Tecnología, 6",
+      authors: ["E. Xamena", "H. E. Barboza", "C. I. Orozco"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:9yKSN-GCB0IC",
+    },
+    {
+      title: "Reconocimiento de Emociones usando Multilayer Perceptron Neural Network (MLP)",
+      type: "conference",
+      date: "2020",
+      venue: "8.º Congreso Nacional de Ingeniería Informática / Sistemas de Información (CoNaIISI)",
+      authors: ["H. E. Barboza"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:qjMakFHDy7sC",
+    },
+    {
+      title: "Aplicación de Scrum a Instituto Especial domiciliaria y hospitalaria de Salta",
+      type: "conference",
+      date: "2020",
+      venue: "8.º Congreso Nacional de Ingeniería Informática / Sistemas de Información (CoNaIISI)",
+      authors: ["H. E. Barboza"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:IjCSPb-OGe4C",
+    },
+    {
+      title: "Content Based Image Retrieval (CBIR): aplicando descriptor ORB",
+      type: "conference",
+      date: "2019",
+      venue: "I Simposio Argentino de Imágenes y Visión (SAIV 2019) – 48 JAIIO, Salta",
+      authors: ["G. A. Cabero", "H. E. Barboza"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:u5HHmVD_uO8C",
+    },
+    {
+      title: "Aplicación de Scrum para el desarrollo de un sistema software de gestión para instituciones con educación domiciliaria y hospitalaria en la provincia de Salta",
+      type: "thesis",
+      date: "2022",
+      venue: "Tesis de Licenciatura en Análisis de Sistemas, Universidad Nacional de Salta (UNSa)",
+      authors: ["H. E. Barboza"],
+      url: "https://drive.google.com/file/d/1QZnG_AWNHT4rjs_4kgWeDdBAxcu9E6r5/view?usp=sharing",
+    },
+  ],
+
 
 };

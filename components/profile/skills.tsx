@@ -27,7 +27,7 @@ export function SkillsSection({ skills, index }: SkillsSectionProps) {
 
   return (
     <Section
-      id="skills"
+      id="habilidades"
       index={index}
       title={t.title}
       description={t.description}

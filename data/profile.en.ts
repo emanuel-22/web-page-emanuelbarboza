@@ -32,6 +32,14 @@ export const profileEn: Profile = {
       username: "emabarboza",
       url: "https://www.linkedin.com/in/emabarboza/",
       type: "social",
+      featured: true,
+    },
+    {
+      icon: "WhatsApp",
+      network: "WhatsApp",
+      username: "Direct message",
+      url: "https://api.whatsapp.com/send/?phone=5493874659911&text&type=phone_number&app_absent=0",
+      type: "primary",
     },
     {
       icon: "X",
@@ -65,9 +73,9 @@ export const profileEn: Profile = {
 
   about: {
     bio: [
-      "My name is Emanuel Barboza, originally from Salta, Argentina. I graduated with a degree in Systems Analysis from the National University of Salta (UNSa). My professional life began as a teaching assistant and as a research scholarship holder (EVC) through CIN (National Interuniversity Council). Over the years I've combined different areas that today make up my profile: software development, project management, agility, and software engineering. More recently, I also started digging deeper into applied AI and the possibilities it opens up for transforming how we build products, make decisions, and work as a team. That's why my experience combines a technical perspective with management practices and continuous improvement.",
-      "I am currently finishing a Master's degree in Software Engineering at the National University of La Plata (UNLP). My research work focuses on technical debt in agile environments — particularly its identification, communication, prioritization, and management — as well as exploring the impact of generative AI on software engineering.",
-      "Professionally, I've taken part in the development and evolution of software systems, working with multidisciplinary teams and combining the technical side with coordination, continuous improvement, and management. I've worked mainly with technologies such as PHP, JavaScript, TypeScript, Python, Java, Ruby, relational and non-relational databases, Docker, and web architectures. I also really enjoy sharing what I'm learning and listening experiences of other professionals— that's why I take part in teaching, talks, and communities. I'm interested in continuing to build projects where I can connect these different angles: technology, people, management, and continuous learning.",
+      "I hold a degree in Systems Analysis from the National University of Salta (UNSa), Argentina. I began my career as a teaching assistant and as an EVC research fellow of the National Interuniversity Council (CIN), and have since brought together software development, project management, agility and software engineering. In recent years I have focused on applied artificial intelligence and its potential to transform how products are built, how decisions are made and how teams work.",
+      "I am currently in the final stage of a Master's degree in Software Engineering at the National University of La Plata (UNLP). My research focuses on technical debt in agile environments —its identification, communication, prioritization and management— and on the impact of generative AI on software engineering.",
+      "Professionally, I have taken part in the development and evolution of software systems alongside multidisciplinary teams, bridging the technical side with coordination, management and continuous improvement. I have worked mainly with PHP, JavaScript, TypeScript, Python, Java and Ruby, relational and non-relational databases, Docker and web architectures. I complement this work with university teaching, speaking at events and community involvement, with the aim of connecting technology, people, management and continuous learning.",
     ].join("\n\n"),
   },
 
@@ -191,7 +199,7 @@ export const profileEn: Profile = {
       date: "2026-07",
       description:
         "A webinar on how to apply prompt engineering in agile teams to enhance daily work with generative AI.",
-      image: "/events/cha_prompt.jpeg",
+      image: "/events/cha_prompt.webp",
       url: "https://prezi.com/view/yFho4OfruCqhANz90pBG/?referral_token=yPOKgglnB3FN",
     },
     {
@@ -202,7 +210,7 @@ export const profileEn: Profile = {
       date: "2026-08",
       description:
         "A talk on whether we're still agile when we stop understanding what we're doing with teams developing with generative AI: technical debt, transparency, and adaptability.",
-      image: "/events/cha_masrapidos.jpeg",
+      image: "/events/cha_masrapidos.webp",
       url: "https://lnkd.in/p/dJmjCg-b",
     },
     {
@@ -213,7 +221,7 @@ export const profileEn: Profile = {
       date: "2025-02",
       description:
         "A talk presented at the event celebrating Scrum LATAM Comunidad's 5th anniversary.",
-      image: "/events/cha_aplicaciones.png",
+      image: "/events/cha_aplicaciones.webp",
       url: "https://www.youtube.com/watch?v=hEWu7mHaJoU&t=282s",
     },
     {
@@ -225,7 +233,7 @@ export const profileEn: Profile = {
       date: "2026-07",
       description:
         "A panel discussion streamed on YouTube about AI, education/competency, agility, and organizational management, focused on how to adopt AI without losing one's own judgment.",
-      image: "/events/cha_subetetren2.png",
+      image: "/events/cha_subetetren2.webp",
       url: "https://www.youtube.com/live/s4ndLzI_NyA?si=fKcxeIunoXPy5X9D",
     },
     {
@@ -237,7 +245,7 @@ export const profileEn: Profile = {
       date: "2026-08",
       description:
         "A panel discussion streamed on YouTube about AI in software development, augmented teams, agility, talent, autonomous agents, productivity, and technical debt.",
-      image: "/events/cha_subetetren4.png",
+      image: "/events/cha_subetetren4.webp",
       url: "https://www.youtube.com/live/Ly2iReQffcY?si=rCjDkVM1N2WcBE-M",
     },
     {
@@ -248,7 +256,7 @@ export const profileEn: Profile = {
       role: "Presenter",
       description:
         "A welcome session with incoming students of the Systems Analysis degree and the Programming technical degree at UNSA.",
-      image: "/events/cha_ingresantes.png",
+      image: "/events/cha_ingresantes.webp",
       url: "https://www.youtube.com/live/Re_MMj9RLiI",
     },
     {
@@ -258,7 +266,7 @@ export const profileEn: Profile = {
       role: "Speaker",
       description:
         "A live talk on how to put the backlog into practice with agile teams, moving from theory to real-world application.",
-      image: "/events/cha_red4patas.png",
+      image: "/events/cha_red4patas.webp",
       url: "https://www.youtube.com/live/I_hcpoE4ObY?si=GMleVe8oioi1osC4",
     },
     {
@@ -269,7 +277,7 @@ export const profileEn: Profile = {
       date: "2026-08",
       description:
         "As a participant at Ágiles Argentina, I proposed a panel discussion on cognitive debt in agile environments.",
-      image: "/events/cha_agiles.png",
+      image: "/events/cha_agiles.webp",
       url: "https://lnkd.in/p/djSVwiWB",
     },
     {
@@ -280,7 +288,7 @@ export const profileEn: Profile = {
       date: "2025-05",
       description:
         "A contest that helps entrepreneurs from Salta turn their ideas into real businesses.",
-      image: "/events/cha_prendete.png",
+      image: "/events/cha_prendete.webp",
       url: "https://www.instagram.com/p/DKBJihzgX5u/",
     },
     {
@@ -291,7 +299,7 @@ export const profileEn: Profile = {
       date: "2024-10",
       description:
         "Presented in person at the Software Engineering Workshop of the 30th Argentine Congress of Computer Science. Recognized as the best presenter of the first day.",
-      image: "/events/cha_fracasos.png",
+      image: "/events/cha_fracasos.webp",
       url: "http://sedici.unlp.edu.ar/handle/10915/176524",
     },
     {
@@ -302,7 +310,7 @@ export const profileEn: Profile = {
       date: "2019-09",
       description:
         "Presented a paper on Content-Based Image Retrieval (CBIR) at the Argentine Symposium on Image and Vision (SAIV), part of the 48th Argentine Conference on Informatics (JAIIO), Salta.",
-      image: "/events/cha_jaiio.png",
+      image: "/events/cha_jaiio.webp",
       url: "https://www.researchgate.net/publication/343904548_Presentacion_de_Content_Based_Image_Retrieval_CBIR",
     },
     {
@@ -313,7 +321,7 @@ export const profileEn: Profile = {
       date: "2024",
       description:
         "Talk in UNSA's amphitheater for incoming students, about what an IT professional does and the scope of the degree.",
-      image: "/events/cha_ingresantes2024.png",
+      image: "/events/cha_ingresantes2024.webp",
     },
     {
       title: "Collaborator at FLISoL 2025",
@@ -323,7 +331,7 @@ export const profileEn: Profile = {
       date: "2025",
       description:
         "Collaborated in organizing the 2025 edition of the Latin American Free Software Installation Festival (FLISoL), an event promoting the use of free and open-source software.",
-      image: "/events/cha_flisol.png",
+      image: "/events/cha_flisol.webp",
     },
   ],
 
@@ -625,6 +633,125 @@ export const profileEn: Profile = {
         'Thesis: "Applying Scrum to Develop a Management Software System for Institutions Providing Home and Hospital-Based Education in the Province of Salta," supervised by Prof. Adriana Binda and Prof. Martín Díaz.',
         "Framework: Scrum and agile practices. Technologies: Laravel, XAMPP, MySQL, JavaScript, Bootstrap, Visual Studio Code, and Taiga.",
       ].join("\n\n"),
+      url: "https://drive.google.com/file/d/1QZnG_AWNHT4rjs_4kgWeDdBAxcu9E6r5/view?usp=sharing",
+    },
+  ],
+
+  testimonials: [
+    {
+      quote:
+        "Ema is very enthusiastic; he knows how to manage, communicate and guide the team to offer them the best possible alternative within an agile framework. At Red4patas he works as Scrum Master and takes on Product Owner tasks, communicating with the client and translating requirements and needs to the team. He is not only an excellent manager and communicator, but also stands out for being open to feedback, criticism and opportunities.",
+      name: "Sofía Baeza Brandauer",
+      role: "Product Owner · Team Lead at TecBA",
+      relation: "Held a senior role, without direct supervision",
+    },
+    {
+      quote:
+        "I worked with Emanuel for several years. I witnessed his first steps and how much he grew during the time we shared. He adapted to the work environment and expressed his ideas clearly. Always willing to collaborate and share his knowledge. His commitment to continuous learning is very motivating.",
+      name: "Germán Martínez Moreno",
+      role: "Software Engineer · Ruby on Rails",
+      relation: "Directly supervised Emanuel",
+    },
+    {
+      quote:
+        "I worked with Emanuel on a team where he served as Scrum Master. I highlight his ability to create a collaborative environment, where there was always room for dialogue and reflection. His enthusiasm was contagious and a great motivation to reach our goals. He made applying Scrum on the project not only beneficial but enjoyable.",
+      name: "Tatiana Gutiérrez",
+      role: "Software Developer at Quadion Technologies",
+      relation: "Worked with Emanuel on the same team",
+    },
+    {
+      quote:
+        "We were part of a multidisciplinary team for a project at MakisanTech. He introduced us to the world of agile methodologies, managing the team, encouraging us to reflect and facilitating communication among everyone. He is proactive, responsible and highly capable of guiding the team toward its goals. Without a doubt, a key contribution to the project's success.",
+      name: "Francisca Rodriguez Izaguirre",
+      role: "UX/UI Designer",
+      relation: "Worked with Emanuel on the same team",
+    },
+    {
+      quote:
+        "Emanuel is a committed and proactive professional who combines a solid technical background with collaborative leadership skills. An outstanding Scrum Master, he creates positive work environments, encourages dialogue and motivates the team with enthusiasm and clarity. His ability to share knowledge, adapt to different contexts and guide teams toward common goals makes him a valuable reference on any project.",
+      name: "Ezequiel Barricarte",
+      role: "UX Designer Team Lead",
+      relation: "Worked with Emanuel on the same team",
+    },
+    {
+      quote:
+        "I had the privilege of working with Emanuel at Nuntius IT as software developers, and I can say with complete confidence that he is an outstanding professional. Emanuel stands out for his responsibility, dedication and deep technical expertise. His teamwork is exceptional; always willing to collaborate and share his experience, which was key to the success of our projects. Beyond his solid technical skills, Emanuel is a person of integrity and respect, creating a positive and productive work environment. I highly recommend him as a valuable asset to any team.",
+      name: "Daniel Alfredo Benavidez",
+      role: "Full Stack Developer · Ruby on Rails",
+      relation: "Worked with Emanuel on the same team",
+    },
+    {
+      quote:
+        "I had the pleasure of sharing a work group with Emanuel. As Scrum Master, he organized the team and the tasks well, always taking our opinions into account, contributing concepts and helping us apply them so that we consistently reached our goals. He is undoubtedly a great professional I would love to work with again.",
+      name: "Cristian Martinez",
+      role: "Full Stack Developer · React · Java Spring Boot",
+      relation: "Worked with Emanuel on the same team",
+    },
+    {
+      quote:
+        "Emanuel can keep any project afloat; his ability to manage, help, listen and make decisions makes him a great professional.",
+      name: "Denis Franchini",
+      role: "Senior Frontend Engineer",
+      relation: "Worked with Emanuel on a different team",
+    },
+  ],
+
+  publications: [
+    {
+      title: "Razones de Fracaso de Proyectos de Software: un Mapeo Sistemático",
+      type: "conference",
+      date: "2024",
+      venue: "30th Argentine Congress of Computer Science (CACIC 2024), La Plata",
+      authors: ["H. E. Barboza", "J. Balas", "R. L. Antonelli", "P. J. Thomas"],
+      note: "Best speaker of day one",
+      url: "http://sedici.unlp.edu.ar/handle/10915/176524",
+    },
+    {
+      title: "End-to-end platform evaluation for Spanish Handwritten Text Recognition",
+      type: "journal",
+      date: "2021",
+      venue: "Ciencia y Tecnología, pp. 81–95",
+      authors: ["E. Xamena", "H. E. Barboza", "C. I. Orozco"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:d1gkVwhDpl0C",
+    },
+    {
+      title: "Evaluación de una plataforma completa para reconocimiento de textos manuscritos en español",
+      type: "journal",
+      date: "2021",
+      venue: "Ciencia y Tecnología, 6",
+      authors: ["E. Xamena", "H. E. Barboza", "C. I. Orozco"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:9yKSN-GCB0IC",
+    },
+    {
+      title: "Reconocimiento de Emociones usando Multilayer Perceptron Neural Network (MLP)",
+      type: "conference",
+      date: "2020",
+      venue: "8th National Congress of Computer Engineering / Information Systems (CoNaIISI)",
+      authors: ["H. E. Barboza"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:qjMakFHDy7sC",
+    },
+    {
+      title: "Aplicación de Scrum a Instituto Especial domiciliaria y hospitalaria de Salta",
+      type: "conference",
+      date: "2020",
+      venue: "8th National Congress of Computer Engineering / Information Systems (CoNaIISI)",
+      authors: ["H. E. Barboza"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:IjCSPb-OGe4C",
+    },
+    {
+      title: "Content Based Image Retrieval (CBIR): aplicando descriptor ORB",
+      type: "conference",
+      date: "2019",
+      venue: "1st Argentine Symposium on Images and Vision (SAIV 2019) – 48 JAIIO, Salta",
+      authors: ["G. A. Cabero", "H. E. Barboza"],
+      url: "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=vTxKeVMAAAAJ&citation_for_view=vTxKeVMAAAAJ:u5HHmVD_uO8C",
+    },
+    {
+      title: "Aplicación de Scrum para el desarrollo de un sistema software de gestión para instituciones con educación domiciliaria y hospitalaria en la provincia de Salta",
+      type: "thesis",
+      date: "2022",
+      venue: "Bachelor's thesis in Systems Analysis, National University of Salta (UNSa)",
+      authors: ["H. E. Barboza"],
       url: "https://drive.google.com/file/d/1QZnG_AWNHT4rjs_4kgWeDdBAxcu9E6r5/view?usp=sharing",
     },
   ],

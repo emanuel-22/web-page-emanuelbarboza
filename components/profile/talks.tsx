@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Talks } from "@/schemas/profile";
+import { cn } from "@/lib/utils";
 import { formatDate } from "@/lib/date";
 import { useLanguage } from "@/components/shared/language-provider";
 import { dictionary } from "@/lib/i18n";
@@ -27,6 +28,13 @@ const categoryIcons = {
   profesional: Briefcase,
 } as const;
 
+type Category = keyof typeof categoryIcons;
+type Filter = "all" | Category;
+
+// Each half of the looping track needs enough cards to overflow the
+// viewport, or a short filtered list couldn't auto-scroll seamlessly.
+const MIN_LOOP_ITEMS = 6;
+
 const DRAG_THRESHOLD = 6;
 const AUTO_SCROLL_SPEED = 0.35; // px per frame — muy lento
 
@@ -43,12 +51,21 @@ export function TalksBlock({ talks }: TalksBlockProps) {
   });
   const { locale } = useLanguage();
   const t = dictionary[locale].sections.talks;
+  const [filter, setFilter] = useState<Filter>("all");
 
   useHorizontalLenis(scrollerRef);
 
-  const sorted = [...(talks ?? [])].sort(
-    (a, b) => (b.date ?? "").localeCompare(a.date ?? "")
-  );
+  const sorted = [...(talks ?? [])]
+    .filter((talk) => filter === "all" || talk.category === filter)
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+
+  // Only offer the categories that actually have events.
+  const filters: Filter[] = [
+    "all",
+    ...(Object.keys(categoryIcons) as Category[]).filter((c) =>
+      talks?.some((talk) => talk.category === c)
+    ),
+  ];
 
   useEffect(() => {
     const el = scrollerRef.current;
@@ -57,7 +74,9 @@ export function TalksBlock({ talks }: TalksBlockProps) {
     // Track position as a float outside the DOM: assigning fractional
     // sub-pixel values to scrollLeft gets rounded away by the browser, so
     // reading it back each frame would round progress down to zero forever.
-    let position = el.scrollLeft;
+    // Start from the beginning whenever the filter changes the list.
+    el.scrollLeft = 0;
+    let position = 0;
     let frameId = 0;
 
     const step = () => {
@@ -79,12 +98,17 @@ export function TalksBlock({ talks }: TalksBlockProps) {
     };
     frameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frameId);
-  }, [sorted.length]);
+  }, [sorted.length, filter]);
 
   if (!talks || talks.length === 0) return null;
 
-  // Duplicated once so the auto-scroll can loop seamlessly.
-  const loop = [...sorted, ...sorted];
+  // Repeated until each half fills the track, then duplicated once so the
+  // auto-scroll can loop seamlessly.
+  const half = Array.from(
+    { length: Math.ceil(MIN_LOOP_ITEMS / Math.max(sorted.length, 1)) },
+    () => sorted
+  ).flat();
+  const loop = [...half, ...half];
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -136,7 +160,48 @@ export function TalksBlock({ talks }: TalksBlockProps) {
 
   return (
     <div>
-      <p className="mb-8 max-w-2xl text-muted-foreground">{t.description}</p>
+      <p className="mb-6 max-w-2xl text-muted-foreground">{t.description}</p>
+
+      {filters.length > 2 && (
+        <div
+          role="group"
+          aria-label={t.filters.label}
+          className="mb-6 flex flex-wrap gap-2"
+        >
+          {filters.map((f) => {
+            const count =
+              f === "all"
+                ? talks.length
+                : talks.filter((talk) => talk.category === f).length;
+            const selected = filter === f;
+            return (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFilter(f)}
+                aria-pressed={selected}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-colors",
+                  selected
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                )}
+              >
+                {t.filters[f]}
+                <span
+                  className={cn(
+                    "text-xs tabular-nums",
+                    selected ? "text-background/70" : "text-muted-foreground/70"
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-10">
         <div
           ref={scrollerRef}
@@ -153,7 +218,7 @@ export function TalksBlock({ talks }: TalksBlockProps) {
           }}
           onClickCapture={onClickCapture}
           onDragStart={(e) => e.preventDefault()}
-          className="flex cursor-grab gap-6 overflow-x-auto pb-4 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden [&_img]:pointer-events-none"
+          className="flex cursor-grab gap-6 overflow-x-auto pb-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden [&_img]:pointer-events-none"
         >
           {loop.map((talk, i) => {
             const isDuplicate = i >= sorted.length;

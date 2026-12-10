@@ -16,6 +16,8 @@ interface CommunitiesBlockProps {
   communities?: Communities;
 }
 
+type Community = NonNullable<Communities>[number];
+
 const DRAG_THRESHOLD = 6;
 const AUTO_SCROLL_SPEED = 0.35; // px per frame — muy lento
 
@@ -116,10 +118,81 @@ export function CommunitiesBlock({ communities }: CommunitiesBlockProps) {
     }
   };
 
+  const renderCard = (community: Community, fluid: boolean) => (
+    <Card
+      className={cn(
+        "group flex h-full flex-col gap-4 p-5 transition-all duration-300",
+        fluid ? "w-full" : "w-80 shrink-0 sm:w-96",
+        community.url && "hover:-translate-y-1 hover:shadow-lg"
+      )}
+    >
+      <CardHeader className="flex-row items-center gap-4 p-0">
+        {community.logo && (
+          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-white transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20">
+            <Image
+              src={community.logo}
+              alt={community.name}
+              fill
+              sizes="80px"
+              className="object-contain p-2"
+            />
+          </div>
+        )}
+        <div className="space-y-1">
+          <h3 className="font-semibold leading-tight">{community.name}</h3>
+          <Badge variant="secondary">{community.role}</Badge>
+        </div>
+        {community.url && (
+          <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
+        )}
+      </CardHeader>
+      {community.description && (
+        <CardContent className="p-0">
+          <p className="text-sm text-muted-foreground">
+            {community.description}
+          </p>
+        </CardContent>
+      )}
+    </Card>
+  );
+
+  const wrap = (
+    community: Community,
+    key: number,
+    content: React.ReactNode,
+    isDuplicate = false
+  ) =>
+    community.url ? (
+      <Link
+        key={key}
+        href={community.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block shrink-0"
+        tabIndex={isDuplicate ? -1 : undefined}
+        aria-hidden={isDuplicate || undefined}
+      >
+        {content}
+      </Link>
+    ) : (
+      <div key={key} className="shrink-0">
+        {content}
+      </div>
+    );
+
   return (
     <div>
       <p className="mb-8 max-w-2xl text-muted-foreground">{t.description}</p>
-      <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-10">
+
+      {/* Phones: a plain stacked list, so every card is fully readable
+          instead of being clipped by the moving carousel. */}
+      <div className="grid gap-4 sm:hidden">
+        {communities.map((community, i) =>
+          wrap(community, i, renderCard(community, true))
+        )}
+      </div>
+
+      <div className="relative left-1/2 hidden w-screen -translate-x-1/2 px-4 sm:block sm:px-6 lg:px-10">
         <div
           ref={scrollerRef}
           onPointerDown={onPointerDown}
@@ -135,65 +208,16 @@ export function CommunitiesBlock({ communities }: CommunitiesBlockProps) {
           }}
           onClickCapture={onClickCapture}
           onDragStart={(e) => e.preventDefault()}
-          className="flex cursor-grab gap-6 overflow-x-auto pb-4 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden [&_img]:pointer-events-none"
+          className="flex cursor-grab gap-6 overflow-x-auto pb-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden [&_img]:pointer-events-none"
         >
-          {loop.map((community, i) => {
-            const content = (
-              <Card
-                className={cn(
-                  "group flex h-full w-80 shrink-0 flex-col gap-4 p-5 transition-all duration-300 sm:w-96",
-                  community.url && "hover:-translate-y-1 hover:shadow-lg"
-                )}
-              >
-                <CardHeader className="flex-row items-center gap-4 p-0">
-                  {community.logo && (
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-white transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20">
-                      <Image
-                        src={community.logo}
-                        alt={community.name}
-                        fill
-                        className="object-contain p-2"
-                      />
-                    </div>
-                  )}
-                  <div className="space-y-1">
-                    <h3 className="font-semibold leading-tight">
-                      {community.name}
-                    </h3>
-                    <Badge variant="secondary">{community.role}</Badge>
-                  </div>
-                  {community.url && (
-                    <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
-                  )}
-                </CardHeader>
-                {community.description && (
-                  <CardContent className="p-0">
-                    <p className="text-sm text-muted-foreground">
-                      {community.description}
-                    </p>
-                  </CardContent>
-                )}
-              </Card>
-            );
-
-            return community.url ? (
-              <Link
-                key={i}
-                href={community.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0"
-                tabIndex={i >= communities.length ? -1 : undefined}
-                aria-hidden={i >= communities.length || undefined}
-              >
-                {content}
-              </Link>
-            ) : (
-              <div key={i} className="shrink-0">
-                {content}
-              </div>
-            );
-          })}
+          {loop.map((community, i) =>
+            wrap(
+              community,
+              i,
+              renderCard(community, false),
+              i >= communities.length
+            )
+          )}
         </div>
       </div>
     </div>

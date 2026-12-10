@@ -27,7 +27,7 @@ export function ServicesPageContent() {
     <>
       <DetailPageHeader
         name={profile.person.name}
-        backHref="/#services"
+        backHref="/#servicios"
         backLabel={t.backLink}
       />
       <div className="h-16" aria-hidden="true" />
@@ -72,6 +72,7 @@ export function ServicesPageContent() {
                         src={service.image}
                         alt={service.title}
                         fill
+                        sizes="(min-width: 768px) 400px, 100vw"
                         className="object-cover"
                       />
                     </div>

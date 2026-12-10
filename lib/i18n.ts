@@ -8,9 +8,18 @@ export const dictionary = {
     languageToggle: {
       ariaLabel: "Cambiar idioma",
       switchTo: "English",
+      switchToShort: "EN",
     },
     whatsapp: {
       ariaLabel: "Escribir por WhatsApp",
+    },
+    themeToggle: {
+      toLight: "Cambiar a modo claro",
+      toDark: "Cambiar a modo oscuro",
+    },
+    mobileNav: {
+      open: "Abrir menú",
+      close: "Cerrar menú",
     },
     sections: {
       about: {
@@ -33,6 +42,8 @@ export const dictionary = {
       },
       communityEvents: {
         title: "Comunidades y Eventos",
+        // Shorter label for the top navigation bar.
+        navLabel: "Comunidad",
       },
       talks: {
         title: "Charlas y Eventos",
@@ -42,6 +53,13 @@ export const dictionary = {
           charla: "Charla",
           congreso: "Congreso",
           profesional: "Presentación",
+        },
+        filters: {
+          label: "Filtrar eventos por tipo",
+          all: "Todos",
+          charla: "Charlas",
+          congreso: "Congresos",
+          profesional: "Presentaciones",
         },
         viewMore: "Ver más",
       },
@@ -74,6 +92,23 @@ export const dictionary = {
       },
       publications: {
         title: "Publicaciones",
+        description:
+          "Artículos, trabajos presentados en congresos y tesis sobre ingeniería de software, agilidad e inteligencia artificial.",
+        groups: {
+          journal: "Artículos en revistas",
+          conference: "Congresos y simposios",
+          thesis: "Tesis",
+          other: "Otras publicaciones",
+        },
+        scholar: "Ver perfil en Google Scholar",
+      },
+      testimonials: {
+        title: "Recomendaciones",
+        description:
+          "Lo que dicen colegas y personas con las que trabajé, en sus recomendaciones de LinkedIn.",
+        viewOriginal: "Ver todas en LinkedIn",
+        showAll: (n: number) => `Ver las ${n} recomendaciones`,
+        showLess: "Ver menos",
       },
       communities: {
         title: "Comunidades",
@@ -117,9 +152,18 @@ export const dictionary = {
     languageToggle: {
       ariaLabel: "Switch language",
       switchTo: "Español",
+      switchToShort: "ES",
     },
     whatsapp: {
       ariaLabel: "Message me on WhatsApp",
+    },
+    themeToggle: {
+      toLight: "Switch to light mode",
+      toDark: "Switch to dark mode",
+    },
+    mobileNav: {
+      open: "Open menu",
+      close: "Close menu",
     },
     sections: {
       about: {
@@ -142,6 +186,7 @@ export const dictionary = {
       },
       communityEvents: {
         title: "Communities & Events",
+        navLabel: "Community",
       },
       talks: {
         title: "Talks & Events",
@@ -151,6 +196,13 @@ export const dictionary = {
           charla: "Talk",
           congreso: "Conference",
           profesional: "Presentation",
+        },
+        filters: {
+          label: "Filter events by type",
+          all: "All",
+          charla: "Talks",
+          congreso: "Conferences",
+          profesional: "Presentations",
         },
         viewMore: "Learn more",
       },
@@ -183,6 +235,23 @@ export const dictionary = {
       },
       publications: {
         title: "Publications",
+        description:
+          "Journal articles, conference papers and theses on software engineering, agility and artificial intelligence.",
+        groups: {
+          journal: "Journal articles",
+          conference: "Conferences and symposia",
+          thesis: "Theses",
+          other: "Other publications",
+        },
+        scholar: "View Google Scholar profile",
+      },
+      testimonials: {
+        title: "Recommendations",
+        description:
+          "What colleagues and people I've worked with say in their LinkedIn recommendations (translated from Spanish).",
+        viewOriginal: "See them all on LinkedIn",
+        showAll: (n: number) => `Show all ${n} recommendations`,
+        showLess: "Show less",
       },
       communities: {
         title: "Communities",

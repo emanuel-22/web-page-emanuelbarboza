@@ -27,6 +27,7 @@ export function ExperienceList({ work }: ExperienceListProps) {
                 src={job.logo}
                 alt={job.org}
                 fill
+                sizes="80px"
                 className="object-contain p-2"
               />
             </div>

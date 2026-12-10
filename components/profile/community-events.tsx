@@ -27,7 +27,7 @@ export function CommunityEventsSection({
   if (!hasTalks && !hasCommunities) return null;
 
   return (
-    <Section id="comunidad-eventos" index={index} title={t.communityEvents.title}>
+    <Section id="comunidad" index={index} title={t.communityEvents.title}>
       <div className="space-y-16">
         {hasTalks && (
           <div>

@@ -28,7 +28,7 @@ export function ServicesSection({ services, index }: ServicesSectionProps) {
   if (!services || services.length === 0) return null;
 
   return (
-    <Section id="services" index={index} title={t.title}>
+    <Section id="servicios" index={index} title={t.title}>
       <div className="grid gap-6 sm:grid-cols-2">
         {services.map((service, i) => {
           const Icon = service.icon ? iconMap[service.icon] : undefined;

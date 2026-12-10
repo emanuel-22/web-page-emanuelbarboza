@@ -19,6 +19,8 @@ const socialSchema = z.object({
   username: z.string(),
   type: z.enum(["social", "primary"]),
   url: z.url().optional(),
+  // Also list this social network as a card in the Contact section.
+  featured: z.boolean().optional(),
 });
 
 const workSchema = z.object({
@@ -61,9 +63,16 @@ const educationSchema = z.object({
 
 const publicationSchema = z.object({
   title: z.string(),
-  type: z.enum(["blog", "paper", "talk"]).optional(),
+  // journal / conference / thesis are grouped under their own heading.
+  type: z
+    .enum(["journal", "conference", "thesis", "blog", "paper", "talk"])
+    .optional(),
   date: z.string().optional(),
   venue: z.string().optional(),
+  // As they should be cited, e.g. "H. E. Barboza".
+  authors: z.array(z.string()).optional(),
+  // Short highlight, e.g. an award.
+  note: z.string().optional(),
   url: z.url().optional(),
 });
 
@@ -76,6 +85,19 @@ const talkSchema = z.object({
   description: z.string().optional(),
   // App-relative path (e.g. "/cha_example.png") or absolute URL.
   image: z.string().optional(),
+  url: z.url().optional(),
+});
+
+const testimonialSchema = z.object({
+  quote: z.string(),
+  name: z.string(),
+  // e.g. "Scrum Master en Kozaca"
+  role: z.string().optional(),
+  // How they know Emanuel, e.g. "Trabajamos juntos en Kozaca"
+  relation: z.string().optional(),
+  // App-relative path or absolute URL.
+  avatar: z.string().optional(),
+  // Link to the original recommendation (e.g. LinkedIn profile).
   url: z.url().optional(),
 });
 
@@ -139,6 +161,7 @@ export const profileSchema = z.object({
   education: z.array(educationSchema).optional(),
   certifications: z.array(certificationSchema).optional(),
   publications: z.array(publicationSchema).optional(),
+  testimonials: z.array(testimonialSchema).optional(),
   cta: z
     .array(
       z.object({
@@ -156,6 +179,7 @@ export type Profile = z.infer<typeof profileSchema>;
 // Individual component types
 export type Person = z.infer<typeof profileSchema.shape.person>;
 export type Contact = z.infer<typeof profileSchema.shape.contact>;
+export type Testimonials = z.infer<typeof profileSchema.shape.testimonials>;
 export type About = z.infer<typeof profileSchema.shape.about>;
 export type Skills = z.infer<typeof profileSchema.shape.skills>;
 export type SkillCategory = z.infer<typeof skillCategorySchema>;

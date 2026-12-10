@@ -26,7 +26,7 @@ export function ExperienceSection({ work, index }: ExperienceSectionProps) {
   const hasMore = sorted.length > VISIBLE_COUNT;
 
   return (
-    <Section id="experience" index={index} title={t.title}>
+    <Section id="experiencia" index={index} title={t.title}>
       <ExperienceList work={visible} />
 
       {hasMore && (
