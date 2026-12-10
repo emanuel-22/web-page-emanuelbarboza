@@ -83,7 +83,7 @@ export function PublicationsSection({
             href={scholarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-brand-text hover:underline"
           >
             {t.scholar}
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -127,7 +127,7 @@ function PublicationRow({ pub }: { pub: Publication }) {
       </div>
       {pub.url && (
         <ArrowUpRight
-          className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+          className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-text"
           aria-hidden
         />
       )}
@@ -139,7 +139,7 @@ function PublicationRow({ pub }: { pub: Publication }) {
       href={pub.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex gap-4 p-4 transition-colors hover:bg-accent/60 sm:p-5"
+      className="group flex gap-4 p-4 transition-colors hover:bg-brand-soft/60 sm:p-5"
     >
       {body}
     </Link>

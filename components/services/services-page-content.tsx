@@ -43,7 +43,7 @@ export function ServicesPageContent() {
               {t.contactLead}{" "}
               <a
                 href={`mailto:${email}`}
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="font-medium text-brand-text underline-offset-4 hover:underline"
               >
                 {email}
               </a>
@@ -81,8 +81,8 @@ export function ServicesPageContent() {
                   <div className="flex flex-col gap-4 p-6 sm:p-8">
                     <div className="flex items-center gap-3">
                       {Icon && (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                          <Icon className="h-6 w-6 text-primary" />
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft">
+                          <Icon className="h-6 w-6 text-brand-text" />
                         </div>
                       )}
                       <h2 className="text-xl font-semibold tracking-tight">
@@ -103,7 +103,7 @@ export function ServicesPageContent() {
                             key={di}
                             className="flex items-start gap-2.5 text-sm text-muted-foreground"
                           >
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-text" />
                             <span>{detail}</span>
                           </li>
                         ))}

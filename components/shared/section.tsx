@@ -32,7 +32,7 @@ export function Section({
         <div className="mb-8 space-y-3">
           <div className="flex items-baseline gap-4">
             {index !== undefined && (
-              <span className="font-mono text-sm text-muted-foreground tabular-nums">
+              <span className="font-mono text-sm text-brand-text tabular-nums">
                 {String(index).padStart(2, "0")}
               </span>
             )}

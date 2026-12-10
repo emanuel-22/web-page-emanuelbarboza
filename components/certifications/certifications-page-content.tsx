@@ -64,7 +64,7 @@ export function CertificationsPageContent() {
                     const href =
                       cert.url ?? (cert.file ? encodeURI(cert.file) : undefined);
                     const content = (
-                      <div className="flex h-full flex-col gap-2 rounded-lg border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:shadow-md">
+                      <div className="flex h-full flex-col gap-2 rounded-lg border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-brand-soft/50 hover:shadow-md">
                         <h3 className="font-semibold leading-snug">
                           {cert.title}
                         </h3>

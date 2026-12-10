@@ -35,16 +35,16 @@ export function CertificationsBlock({
         {curated.map((cert, i) => {
           const href = cert.url ?? (cert.file ? encodeURI(cert.file) : undefined);
           const content = (
-            <div className="group flex h-full flex-col gap-3 rounded-2xl border border-border/50 bg-card/80 p-5 shadow-xl shadow-black/5 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-border hover:shadow-2xl">
-              <Badge variant="secondary" className="w-fit">
+            <div className="group flex h-full flex-col gap-3 rounded-2xl bg-brand p-6 text-brand-foreground shadow-xl shadow-brand/40 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand/50">
+              <Badge variant="secondary" className="w-fit border-white/20 bg-white/15 text-brand-foreground">
                 {categories[cert.category].replace(/^\P{L}+/u, "")}
               </Badge>
-              <h4 className="font-semibold leading-snug">{cert.title}</h4>
-              <p className="text-sm text-muted-foreground">{cert.issuer}</p>
-              <div className="mt-auto flex items-center justify-between gap-2 pt-2 text-xs text-muted-foreground">
+              <h4 className="text-lg font-semibold leading-snug">{cert.title}</h4>
+              <p className="text-sm text-brand-foreground/80">{cert.issuer}</p>
+              <div className="mt-auto flex items-center justify-between gap-2 pt-2 text-xs text-brand-foreground/75">
                 {cert.date && <span>{formatDate(cert.date, locale)}</span>}
                 {href && (
-                  <span className="inline-flex items-center gap-1 transition-colors group-hover:text-foreground">
+                  <span className="inline-flex items-center gap-1 transition-colors group-hover:text-brand-foreground group-hover:underline underline-offset-4">
                     {t.viewCertificate}
                     <ExternalLink className="h-3.5 w-3.5" />
                   </span>

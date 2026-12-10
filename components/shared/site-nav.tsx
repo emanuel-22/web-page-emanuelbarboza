@@ -117,7 +117,7 @@ export function SiteNav({ name, items }: SiteNavProps) {
                   {item.label}
                   <span
                     className={cn(
-                      "absolute inset-x-0 -bottom-0.5 h-px bg-foreground transition-transform duration-300 ease-out",
+                      "absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-brand-text transition-transform duration-300 ease-out",
                       isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     )}
                   />

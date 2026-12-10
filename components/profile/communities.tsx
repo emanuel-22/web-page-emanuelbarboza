@@ -123,7 +123,7 @@ export function CommunitiesBlock({ communities }: CommunitiesBlockProps) {
       className={cn(
         "group flex h-full flex-col gap-4 p-5 transition-all duration-300",
         fluid ? "w-full" : "w-80 shrink-0 sm:w-96",
-        community.url && "hover:-translate-y-1 hover:shadow-lg"
+        community.url && "hover:-translate-y-1 hover:border-brand/40 hover:shadow-2xl hover:shadow-brand/15"
       )}
     >
       <CardHeader className="flex-row items-center gap-4 p-0">
@@ -143,7 +143,7 @@ export function CommunitiesBlock({ communities }: CommunitiesBlockProps) {
           <Badge variant="secondary">{community.role}</Badge>
         </div>
         {community.url && (
-          <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
+          <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-text" />
         )}
       </CardHeader>
       {community.description && (

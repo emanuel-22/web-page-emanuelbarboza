@@ -29,7 +29,7 @@ export function EducationBlock({ education }: EducationBlockProps) {
         return (
           <div
             key={i}
-            className="group -mx-3 flex gap-4 rounded-xl px-3 transition-colors duration-300 hover:bg-accent/40 sm:gap-6"
+            className="group -mx-3 flex gap-4 rounded-xl px-3 transition-colors duration-300 hover:bg-brand-soft/50 sm:gap-6"
           >
             {edu.logo ? (
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-white transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20">
@@ -73,7 +73,7 @@ export function EducationBlock({ education }: EducationBlockProps) {
                   href={edu.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 pt-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                  className="inline-flex items-center gap-1.5 pt-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-brand-text hover:underline"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   {t.viewCertificate}

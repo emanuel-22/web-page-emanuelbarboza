@@ -19,7 +19,7 @@ export function ExperienceList({ work }: ExperienceListProps) {
       {work.map((job, i) => (
         <div
           key={i}
-          className="group -mx-3 flex gap-4 rounded-xl border-b border-border px-3 pb-8 transition-colors duration-300 last:border-0 last:pb-0 hover:bg-accent/40 sm:gap-6"
+          className="group -mx-3 flex gap-4 rounded-xl border-b border-border px-3 pb-8 transition-colors duration-300 last:border-0 last:pb-0 hover:bg-brand-soft/50 sm:gap-6"
         >
           {job.logo ? (
             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-white transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20">

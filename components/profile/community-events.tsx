@@ -30,11 +30,13 @@ export function CommunityEventsSection({
     <Section id="comunidad" index={index} title={t.communityEvents.title}>
       <div className="space-y-16">
         {hasTalks && (
-          <div>
-            <h3 className="mb-2 text-xl font-semibold tracking-tight">
-              {t.talks.title}
-            </h3>
-            <TalksBlock talks={talks} />
+          <div className="relative left-1/2 w-screen -translate-x-1/2 bg-brand-soft">
+            <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16">
+              <h3 className="mb-2 text-xl font-semibold tracking-tight">
+                {t.talks.title}
+              </h3>
+              <TalksBlock talks={talks} />
+            </div>
           </div>
         )}
 

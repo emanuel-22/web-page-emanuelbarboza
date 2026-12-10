@@ -100,7 +100,7 @@ export function Hero({ name, headline }: HeroProps) {
               >
                 <span
                   aria-hidden="true"
-                  className="animate-blink-caret absolute top-1/2 left-0 h-[0.8em] w-0.75 -translate-y-1/2 bg-foreground"
+                  className="animate-blink-caret absolute top-1/2 left-0 h-[0.8em] w-0.75 -translate-y-1/2 bg-brand-text"
                 />
               </span>
             </span>

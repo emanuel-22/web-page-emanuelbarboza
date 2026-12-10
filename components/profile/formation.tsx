@@ -39,11 +39,13 @@ export function FormationSection({
         )}
 
         {hasCertifications && (
-          <div>
-            <h3 className="mb-8 text-xl font-semibold tracking-tight">
-              {t.certificationsHeading}
-            </h3>
-            <CertificationsBlock certifications={certifications} />
+          <div className="relative left-1/2 w-screen -translate-x-1/2 bg-brand-soft">
+            <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16">
+              <h3 className="mb-8 text-xl font-semibold tracking-tight">
+                {t.certificationsHeading}
+              </h3>
+              <CertificationsBlock certifications={certifications} />
+            </div>
           </div>
         )}
       </div>

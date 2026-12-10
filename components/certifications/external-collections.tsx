@@ -23,7 +23,7 @@ export function ExternalCollections() {
         href={LINKEDIN_LEARNING_COLLECTION_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-3 rounded-lg border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:shadow-md"
+        className="flex items-center gap-3 rounded-lg border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-brand-soft/50 hover:shadow-md"
       >
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0A66C2]/10">
           <LinkedInLearningIcon className="h-5 w-5 text-[#0A66C2]" />
@@ -40,7 +40,7 @@ export function ExternalCollections() {
         href={PLATZI_PROFILE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-3 rounded-lg border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:shadow-md"
+        className="flex items-center gap-3 rounded-lg border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-brand-soft/50 hover:shadow-md"
       >
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#98CA3F]/10">
           <PlatziIcon className="h-5 w-5 text-[#98CA3F]" />

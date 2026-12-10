@@ -61,7 +61,7 @@ export function ContactSection({ contact, index }: ContactSectionProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <Icon className="h-8! w-8! shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" />
+                      <Icon className="h-8! w-8! shrink-0 text-brand-text transition-transform duration-300 group-hover:scale-110" />
                       <div className="flex flex-col items-start gap-0.5 overflow-hidden">
                         <span className="text-xs font-medium text-muted-foreground">
                           {captialize(item.network)}
@@ -79,7 +79,7 @@ export function ContactSection({ contact, index }: ContactSectionProps) {
                     onClick={() => handleCopy(item.network, item.username!)}
                   >
                     <div className="flex min-w-0 gap-3">
-                      <Icon className="h-8! w-8! shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" />
+                      <Icon className="h-8! w-8! shrink-0 text-brand-text transition-transform duration-300 group-hover:scale-110" />
                       <div className="flex flex-col items-start gap-0.5 overflow-hidden">
                         <span className="text-xs font-medium text-muted-foreground">
                           {item.network}

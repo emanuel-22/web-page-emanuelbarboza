@@ -135,7 +135,7 @@ export function TestimonialsSection({
             href={recommendationsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-brand-text hover:underline"
           >
             {t.viewOriginal}
             <ExternalLink className="h-3.5 w-3.5" />

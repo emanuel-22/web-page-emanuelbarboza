@@ -183,15 +183,15 @@ export function TalksBlock({ talks }: TalksBlockProps) {
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-colors",
                   selected
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                    ? "border-brand bg-brand text-brand-foreground shadow-md shadow-brand/20"
+                    : "border-border bg-card text-muted-foreground hover:border-brand/50 hover:text-brand-text"
                 )}
               >
                 {t.filters[f]}
                 <span
                   className={cn(
                     "text-xs tabular-nums",
-                    selected ? "text-background/70" : "text-muted-foreground/70"
+                    selected ? "text-brand-foreground/75" : "text-muted-foreground/70"
                   )}
                 >
                   {count}
@@ -232,7 +232,7 @@ export function TalksBlock({ talks }: TalksBlockProps) {
               <div
                 key={i}
                 aria-hidden={isDuplicate || undefined}
-                className="group flex w-64 shrink-0 flex-col overflow-hidden rounded-2xl border border-border/50 bg-card/80 shadow-xl shadow-black/5 backdrop-blur transition-all duration-300 hover:border-border hover:shadow-2xl sm:w-130"
+                className="group flex w-64 shrink-0 flex-col overflow-hidden rounded-2xl border border-border/50 bg-card/80 shadow-xl shadow-black/5 backdrop-blur transition-all duration-300 hover:border-brand/40 hover:shadow-2xl hover:shadow-brand/15 sm:w-130"
               >
                 <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-muted">
                   {talk.image ? (
@@ -258,7 +258,7 @@ export function TalksBlock({ talks }: TalksBlockProps) {
                     </>
                   ) : (
                     <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
-                      <Icon className="h-8 w-8 text-primary/30" />
+                      <Icon className="h-8 w-8 text-brand-text/30" />
                     </div>
                   )}
                   <Badge
@@ -302,7 +302,7 @@ export function TalksBlock({ talks }: TalksBlockProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       tabIndex={isDuplicate ? -1 : undefined}
-                      className="mt-auto inline-flex items-center gap-1.5 pt-1 text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                      className="mt-auto inline-flex items-center gap-1.5 pt-1 text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-brand-text hover:underline"
                     >
                       {isYoutube ? (
                         <Youtube className="h-3.5 w-3.5" />

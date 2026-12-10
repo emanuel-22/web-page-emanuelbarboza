@@ -48,7 +48,7 @@ export function SkillsSection({ skills, index }: SkillsSectionProps) {
                   return (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-2.5 rounded-full border border-border px-5 py-3 text-base transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:shadow-md"
+                      className="inline-flex items-center gap-2.5 rounded-full border border-border px-5 py-3 text-base transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-brand-soft hover:shadow-md"
                     >
                       {Icon && <Icon className="h-6 w-6 text-muted-foreground" />}
                       {skill.text}

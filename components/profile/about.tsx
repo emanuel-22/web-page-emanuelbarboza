@@ -81,11 +81,7 @@ export function AboutSection({
             {paragraphs.map((paragraph, i) => (
               <p
                 key={i}
-                className={
-                  i === 0
-                    ? "text-lg leading-relaxed text-foreground md:text-xl"
-                    : "leading-relaxed text-muted-foreground md:text-lg"
-                }
+                className="leading-relaxed text-foreground md:text-lg"
               >
                 {renderRichText(paragraph)}
               </p>
