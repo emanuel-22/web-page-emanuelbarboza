@@ -24,6 +24,12 @@ export const dictionary = {
     sections: {
       about: {
         title: "Sobre mí",
+        stats: {
+          talks: "Charlas y eventos",
+          publications: "Publicaciones",
+          communities: "Comunidades",
+          certifications: "Certificaciones",
+        },
       },
       services: {
         title: "Servicios",
@@ -107,8 +113,11 @@ export const dictionary = {
         description:
           "Lo que dicen colegas y personas con las que trabajé, en sus recomendaciones de LinkedIn.",
         viewOriginal: "Ver todas en LinkedIn",
-        showAll: (n: number) => `Ver las ${n} recomendaciones`,
-        showLess: "Ver menos",
+        carousel: "Carrusel de recomendaciones",
+        prev: "Recomendación anterior",
+        next: "Siguiente recomendación",
+        goTo: (n: number) => `Ver recomendación ${n}`,
+        position: (n: number, total: number) => `${n} de ${total}`,
       },
       communities: {
         title: "Comunidades",
@@ -168,6 +177,12 @@ export const dictionary = {
     sections: {
       about: {
         title: "About Me",
+        stats: {
+          talks: "Talks and events",
+          publications: "Publications",
+          communities: "Communities",
+          certifications: "Certifications",
+        },
       },
       services: {
         title: "Services",
@@ -250,8 +265,11 @@ export const dictionary = {
         description:
           "What colleagues and people I've worked with say in their LinkedIn recommendations (translated from Spanish).",
         viewOriginal: "See them all on LinkedIn",
-        showAll: (n: number) => `Show all ${n} recommendations`,
-        showLess: "Show less",
+        carousel: "Recommendations carousel",
+        prev: "Previous recommendation",
+        next: "Next recommendation",
+        goTo: (n: number) => `Show recommendation ${n}`,
+        position: (n: number, total: number) => `${n} of ${total}`,
       },
       communities: {
         title: "Communities",

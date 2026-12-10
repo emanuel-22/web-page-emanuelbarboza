@@ -12,11 +12,20 @@ import { dictionary } from "@/lib/i18n";
 import Link from "next/link";
 import Image from "next/image";
 
+export interface AboutStats {
+  talks: number;
+  publications: number;
+  communities: number;
+  certifications: number;
+}
+
 interface AboutSectionProps {
   about?: About;
   person: Person;
   contact?: Contact;
   cta?: CTA;
+  /** Counts derived from the profile data, so they stay up to date. */
+  stats?: AboutStats;
   index?: number;
 }
 
@@ -25,43 +34,78 @@ export function AboutSection({
   person,
   contact,
   cta,
+  stats,
   index,
 }: AboutSectionProps) {
   const { locale } = useLanguage();
+  const t = dictionary[locale].sections.about;
 
   if (!about) return null;
 
   const paragraphs = (about.bio ?? "").split(/\n\s*\n/).filter(Boolean);
   const socials = contact?.filter((item) => item.type === "social" && item.url) ?? [];
+  const photo = person.photo ?? person.avatar;
+  const statItems = stats
+    ? (Object.keys(t.stats) as (keyof AboutStats)[])
+        .map((key) => ({ key, value: stats[key], label: t.stats[key] }))
+        .filter((item) => item.value > 0)
+    : [];
 
   return (
-    <Section id="sobre-mi" index={index} title={dictionary[locale].sections.about.title}>
-      <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-center md:gap-16">
-        <Reveal direction="left" className="space-y-4">
-          {paragraphs.map((paragraph, i) => (
-            <p key={i} className="leading-relaxed text-muted-foreground">
-              {renderRichText(paragraph)}
-            </p>
-          ))}
-        </Reveal>
+    <Section id="sobre-mi" index={index} title={t.title}>
+      {/* Full-bleed tinted band: the bio reads as a statement, with the
+          key phrases highlighted in the accent color. */}
+      <div className="relative left-1/2 w-screen -translate-x-1/2 bg-brand-soft">
+        <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,17rem)_1fr] md:items-center md:gap-14 md:py-16">
+          {photo && (
+            <Reveal
+              direction="left"
+              className="relative mx-auto w-full max-w-56 overflow-hidden rounded-2xl shadow-xl shadow-black/15 ring-1 ring-black/5 sm:max-w-64 md:mx-0 md:max-w-none"
+            >
+              <Image
+                src={photo}
+                alt={person.name}
+                width={900}
+                height={1200}
+                sizes="(min-width: 768px) 272px, 256px"
+                className="aspect-3/4 w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
+              />
+            </Reveal>
+          )}
 
-        {(person.photo ?? person.avatar) && (
           <Reveal
             direction="right"
             delay={120}
-            className="relative mx-auto w-full max-w-55 overflow-hidden rounded-2xl border border-border shadow-lg sm:max-w-70 md:mx-0 md:max-w-none"
+            className="space-y-5 [&_strong]:font-semibold [&_strong]:text-brand-text"
           >
-            <Image
-              src={(person.photo ?? person.avatar)!}
-              alt={person.name}
-              width={900}
-              height={1200}
-              sizes="(min-width: 768px) 400px, 280px"
-              className="aspect-3/4 w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
-            />
+            {paragraphs.map((paragraph, i) => (
+              <p
+                key={i}
+                className={
+                  i === 0
+                    ? "text-lg leading-relaxed text-foreground md:text-xl"
+                    : "leading-relaxed text-muted-foreground md:text-lg"
+                }
+              >
+                {renderRichText(paragraph)}
+              </p>
+            ))}
           </Reveal>
-        )}
+        </div>
       </div>
+
+      {statItems.length > 0 && (
+        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 text-center md:grid-cols-4">
+          {statItems.map((item) => (
+            <div key={item.key} className="flex flex-col-reverse gap-1">
+              <dt className="text-sm text-muted-foreground">{item.label}</dt>
+              <dd className="text-4xl font-bold tracking-tight text-brand-text tabular-nums md:text-5xl">
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
       {about.keywords && about.keywords.length > 0 && (
         <div className="mt-8 flex flex-wrap gap-2">
@@ -74,7 +118,7 @@ export function AboutSection({
       )}
 
       {(cta?.length || socials.length > 0) && (
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           {cta?.map((action, i) => (
             <Button
               key={i}

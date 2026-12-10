@@ -42,6 +42,12 @@ export function ProfilePage() {
           person={profile.person}
           contact={profile.contact}
           cta={profile.cta}
+          stats={{
+            talks: profile.talks?.length ?? 0,
+            publications: profile.publications?.length ?? 0,
+            communities: profile.communities?.length ?? 0,
+            certifications: certifications[locale]?.length ?? 0,
+          }}
           index={i}
         />
       ),
