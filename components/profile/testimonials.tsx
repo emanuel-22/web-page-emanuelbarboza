@@ -57,91 +57,103 @@ export function TestimonialsSection({
       title={t.title}
       description={t.description}
     >
-      <div
-        role="region"
-        aria-roledescription="carousel"
-        aria-label={t.carousel}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") go(-1);
-          if (e.key === "ArrowRight") go(1);
-        }}
-        className="relative"
-      >
-        <div className="grid items-start gap-6 md:grid-cols-[1fr_1.4fr_1fr] md:gap-8">
-          {total > 2 && (
-            <SideCard item={testimonials[at(-1)]} onSelect={() => go(-1)} label={t.prev} />
-          )}
-
-          <div className="flex flex-col items-center" aria-live="polite">
-            <figure
-              key={current}
-              className="animate-fade-in-up w-full rounded-2xl bg-brand p-6 text-brand-foreground shadow-xl shadow-brand/20 sm:p-8"
-            >
-              <Quote className="mb-3 h-8 w-8 opacity-60" aria-hidden />
-              <blockquote className="leading-relaxed italic">
-                {active.quote}
-              </blockquote>
-              <figcaption className="sr-only">
-                {active.name}
-                {active.role && `, ${active.role}`}
-              </figcaption>
-            </figure>
-
-            {/* Connector from the card to the author, as in a speech bubble. */}
-            <span className="h-8 w-px bg-brand" aria-hidden />
-            <Author item={active} />
-          </div>
-
-          {total > 1 && (
-            <SideCard item={testimonials[at(1)]} onSelect={() => go(1)} label={t.next} />
-          )}
-        </div>
-
-        <div className="mt-8 flex items-center justify-center gap-4">
-          <ArrowButton onClick={() => go(-1)} label={t.prev}>
-            <ChevronLeft className="h-5 w-5" />
-          </ArrowButton>
-
-          <div className="flex items-center gap-2">
-            {testimonials.map((item, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setCurrent(i)}
-                aria-label={t.goTo(i + 1)}
-                aria-current={i === current || undefined}
-                className={cn(
-                  "h-2 rounded-full transition-all",
-                  i === current
-                    ? "w-6 bg-brand"
-                    : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60"
-                )}
-              />
-            ))}
-          </div>
-
-          <ArrowButton onClick={() => go(1)} label={t.next}>
-            <ChevronRight className="h-5 w-5" />
-          </ArrowButton>
-        </div>
-        <p className="sr-only" aria-live="polite">
-          {t.position(current + 1, total)}
-        </p>
-      </div>
-
-      {recommendationsUrl && (
-        <div className="mt-6 flex justify-center">
-          <Link
-            href={recommendationsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-brand-text hover:underline"
+      <div className="relative left-1/2 w-screen -translate-x-1/2 bg-brand-soft">
+        <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16">
+          <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={t.carousel}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft") go(-1);
+              if (e.key === "ArrowRight") go(1);
+            }}
+            className="relative"
           >
-            {t.viewOriginal}
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
+            <div className="grid items-start gap-6 md:grid-cols-[1fr_1.4fr_1fr] md:gap-8">
+              {total > 2 && (
+                <SideCard
+                  item={testimonials[at(-1)]}
+                  onSelect={() => go(-1)}
+                  label={t.prev}
+                />
+              )}
+
+              <div className="flex flex-col items-center" aria-live="polite">
+                <figure
+                  key={current}
+                  className="animate-fade-in-up w-full rounded-2xl bg-brand p-6 text-brand-foreground shadow-xl shadow-brand/40 ring-1 ring-black/5 sm:p-8"
+                >
+                  <Quote className="mb-3 h-8 w-8 opacity-60" aria-hidden />
+                  <blockquote className="leading-relaxed italic">
+                    {active.quote}
+                  </blockquote>
+                  <figcaption className="sr-only">
+                    {active.name}
+                    {active.role && `, ${active.role}`}
+                  </figcaption>
+                </figure>
+
+                {/* Connector from the card to the author, as in a speech bubble. */}
+                <span className="h-8 w-px bg-brand" aria-hidden />
+                <Author item={active} />
+              </div>
+
+              {total > 1 && (
+                <SideCard
+                  item={testimonials[at(1)]}
+                  onSelect={() => go(1)}
+                  label={t.next}
+                />
+              )}
+            </div>
+
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <ArrowButton onClick={() => go(-1)} label={t.prev}>
+                <ChevronLeft className="h-5 w-5" />
+              </ArrowButton>
+
+              <div className="flex items-center gap-2">
+                {testimonials.map((item, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setCurrent(i)}
+                    aria-label={t.goTo(i + 1)}
+                    aria-current={i === current || undefined}
+                    className={cn(
+                      "h-2 rounded-full transition-all",
+                      i === current
+                        ? "w-6 bg-brand"
+                        : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60",
+                    )}
+                  />
+                ))}
+              </div>
+
+              <ArrowButton onClick={() => go(1)} label={t.next}>
+                <ChevronRight className="h-5 w-5" />
+              </ArrowButton>
+            </div>
+            <p className="sr-only" aria-live="polite">
+              {t.position(current + 1, total)}
+            </p>
+          </div>
+
+          {recommendationsUrl && (
+            <div className="mt-6 flex justify-center">
+              <Link
+                href={recommendationsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-brand-text hover:underline"
+              >
+                {t.viewOriginal}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </Section>
   );
 }
@@ -184,7 +196,9 @@ function Author({ item }: { item: Testimonial }) {
         {initials(item.name)}
       </span>
       <p className="mt-3 font-semibold">{item.name}</p>
-      {item.role && <p className="text-sm text-muted-foreground">{item.role}</p>}
+      {item.role && (
+        <p className="text-sm text-muted-foreground">{item.role}</p>
+      )}
       {item.relation && (
         <p className="text-xs text-muted-foreground/80">{item.relation}</p>
       )}
