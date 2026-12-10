@@ -140,6 +140,50 @@ export const profile: Profile = {
 
   talks: [
     {
+      title: "¿Está realmente Done? Accesibilidad, Agilidad e IA: el costo de dejar usuarios afuera",
+      event: "CLAU 2026 – Congreso Latinoamericano de Accesibilidad y Usabilidad",
+      category: "congreso",
+      role: "Speaker · Facilitador de taller",
+      date: "2026-11-19",
+      description:
+        "Taller sobre cómo la accesibilidad forma parte de la Definition of Done: el costo de dejar usuarios afuera en equipos ágiles que desarrollan con IA.",
+      image: "/events/cha_clau.webp",
+      url: "https://www.instagram.com/reel/Df49yUuyGj_/",
+    },
+    {
+      title: "La tecnología no falla sola, la construimos entre personas",
+      event: "RoxsFest 2026",
+      category: "charla",
+      role: "Speaker",
+      date: "2026-11-12",
+      description:
+        "Charla sobre lo aprendido trabajando con equipos de software: ingeniería de software, gestión, comunicación, empatía e inteligencia artificial.",
+      image: "/events/cha_roxsfest.webp",
+      url: "https://www.youtube.com/watch?v=ZiZ4dezp_0o&t=641s",
+    },
+    {
+      title: "Nerdearla 2026",
+      event: "Nerdearla — Buenos Aires",
+      category: "congreso",
+      role: "Asistente",
+      date: "2026-09-22",
+      description:
+        "Participación en conferencias, actividades de aprendizaje y networking con profesionales y referentes del ecosistema tecnológico.",
+      image: "/events/cha_nerdearla.webp",
+      url: "https://nerdearla.com/",
+    },
+    {
+      title: "1.er Conversatorio sobre Metodologías Ágiles",
+      event: "Ágiles Salta — en colaboración con el Departamento de Informática, Facultad de Ciencias Exactas (UNSa)",
+      category: "charla",
+      role: "Facilitador y expositor",
+      date: "2026-09-17",
+      description:
+        "Actividad organizada por Ágiles Salta en colaboración con el Departamento de Informática de la Facultad de Ciencias Exactas de la UNSa, declarada de Interés Universitario mediante la resolución RCD-819-2026.",
+      image: "/events/cha_conversatorio_unsa.webp",
+      url: "https://www.youtube.com/watch?v=Fs942M0khKY&t=9s",
+    },
+    {
       title: "Prompt Engineering para Equipos Ágiles",
       event: "Scrum LATAM Comunidad",
       category: "charla",

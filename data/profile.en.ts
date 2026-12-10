@@ -140,6 +140,50 @@ export const profileEn: Profile = {
 
   talks: [
     {
+      title: "Is it really Done? Accessibility, Agility and AI: the cost of leaving users behind",
+      event: "CLAU 2026 – Latin American Conference on Accessibility and Usability",
+      category: "congreso",
+      role: "Speaker · Workshop facilitator",
+      date: "2026-11-19",
+      description:
+        "A workshop on making accessibility part of the Definition of Done: the cost of leaving users behind in agile teams building with AI.",
+      image: "/events/cha_clau.webp",
+      url: "https://www.instagram.com/reel/Df49yUuyGj_/",
+    },
+    {
+      title: "Technology doesn't fail on its own, we build it together as people",
+      event: "RoxsFest 2026",
+      category: "charla",
+      role: "Speaker",
+      date: "2026-11-12",
+      description:
+        "A talk on lessons learned working with software teams: software engineering, management, communication, empathy and artificial intelligence.",
+      image: "/events/cha_roxsfest.webp",
+      url: "https://www.youtube.com/watch?v=ZiZ4dezp_0o&t=641s",
+    },
+    {
+      title: "Nerdearla 2026",
+      event: "Nerdearla — Buenos Aires",
+      category: "congreso",
+      role: "Attendee",
+      date: "2026-09-22",
+      description:
+        "Took part in talks, learning activities and networking with professionals and leaders of the tech ecosystem.",
+      image: "/events/cha_nerdearla.webp",
+      url: "https://nerdearla.com/",
+    },
+    {
+      title: "1st Conversation on Agile Methodologies",
+      event: "Ágiles Salta — in collaboration with the Computer Science Department, Faculty of Exact Sciences (UNSa)",
+      category: "charla",
+      role: "Facilitator and speaker",
+      date: "2026-09-17",
+      description:
+        "An activity organized by Ágiles Salta in collaboration with the Computer Science Department of the Faculty of Exact Sciences at UNSa, declared of University Interest by resolution RCD-819-2026.",
+      image: "/events/cha_conversatorio_unsa.webp",
+      url: "https://www.youtube.com/watch?v=Fs942M0khKY&t=9s",
+    },
+    {
       title: "Prompt Engineering for Agile Teams",
       event: "Scrum LATAM Comunidad",
       category: "charla",

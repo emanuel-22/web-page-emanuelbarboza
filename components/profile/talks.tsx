@@ -169,14 +169,28 @@ export function TalksBlock({ talks }: TalksBlockProps) {
                 aria-hidden={isDuplicate || undefined}
                 className="group flex w-64 shrink-0 flex-col overflow-hidden rounded-2xl border border-border/50 bg-card/80 shadow-xl shadow-black/5 backdrop-blur transition-all duration-300 hover:border-border hover:shadow-2xl sm:w-130"
               >
-                <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden bg-muted">
+                <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-muted">
                   {talk.image ? (
-                    <Image
-                      src={talk.image}
-                      alt={talk.title}
-                      fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
+                    <>
+                      {/* Images come in mixed aspect ratios (screenshots,
+                          banners, portrait photos): show each one whole and
+                          fill the leftover space with a blurred copy. */}
+                      <Image
+                        src={talk.image}
+                        alt=""
+                        aria-hidden
+                        fill
+                        sizes="(min-width: 640px) 520px, 256px"
+                        className="scale-110 object-cover opacity-60 blur-xl"
+                      />
+                      <Image
+                        src={talk.image}
+                        alt={talk.title}
+                        fill
+                        sizes="(min-width: 640px) 520px, 256px"
+                        className="object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    </>
                   ) : (
                     <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
                       <Icon className="h-8 w-8 text-primary/30" />
@@ -205,7 +219,7 @@ export function TalksBlock({ talks }: TalksBlockProps) {
                     {talk.date && <span>{formatDate(talk.date, locale)}</span>}
                     {talk.role && (
                       <>
-                        <span>·</span>
+                        {talk.date && <span>·</span>}
                         <span>{talk.role}</span>
                       </>
                     )}
