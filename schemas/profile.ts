@@ -134,8 +134,11 @@ const personSchema = z.object({
   name: z.string(),
   headline: z.string().optional(),
   pronouns: z.string().optional(),
-  // App-relative path (e.g. "/profile_photo.png") or absolute URL.
+  // Square headshot (favicon, social preview, structured data).
+  // App-relative path (e.g. "/profile_headshot.jpg") or absolute URL.
   avatar: z.string().optional(),
+  // Portrait shown in the About section; falls back to `avatar`.
+  photo: z.string().optional(),
   location: z.string().optional(),
   status: z.string().optional(),
 });

@@ -9,7 +9,8 @@ export const profileEn: Profile = {
     name: "Emanuel Barboza",
     headline:
       "Software Engineering + Agility & Project Management + Artificial Intelligence",
-    avatar: "/profile_photo.png",
+    avatar: "/profile_headshot.jpg",
+    photo: "/profile_photo.webp",
     location: "Argentina",
   },
 

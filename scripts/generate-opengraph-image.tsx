@@ -4,6 +4,10 @@ import { readFile, writeFile } from "fs/promises";
 import { join } from "path";
 import { profile } from "@/data/profile";
 
+// Satori only decodes PNG and JPEG, and needs the right MIME type for each.
+const mimeFor = (path: string) =>
+  /\.jpe?g$/i.test(path) ? "image/jpeg" : "image/png";
+
 async function getImageBase64(avatarUrl?: string): Promise<string | null> {
   if (!avatarUrl) return null;
   let avatarBase64: string | null = null;
@@ -15,7 +19,7 @@ async function getImageBase64(avatarUrl?: string): Promise<string | null> {
         if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
           const localPath = join(process.cwd(), "public", url.pathname);
           const avatarBuffer = await readFile(localPath);
-          avatarBase64 = `data:image/png;base64,${avatarBuffer.toString(
+          avatarBase64 = `data:${mimeFor(localPath)};base64,${avatarBuffer.toString(
             "base64"
           )}`;
         } else {
@@ -40,7 +44,7 @@ async function getImageBase64(avatarUrl?: string): Promise<string | null> {
           avatarUrl.startsWith("/") ? avatarUrl.slice(1) : avatarUrl
         );
         const avatarBuffer = await readFile(localPath);
-        avatarBase64 = `data:image/png;base64,${avatarBuffer.toString(
+        avatarBase64 = `data:${mimeFor(localPath)};base64,${avatarBuffer.toString(
           "base64"
         )}`;
       }

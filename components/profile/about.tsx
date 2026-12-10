@@ -10,6 +10,7 @@ import { renderRichText } from "@/lib/rich-text";
 import { useLanguage } from "@/components/shared/language-provider";
 import { dictionary } from "@/lib/i18n";
 import Link from "next/link";
+import Image from "next/image";
 
 interface AboutSectionProps {
   about?: About;
@@ -44,15 +45,18 @@ export function AboutSection({
           ))}
         </Reveal>
 
-        {person.avatar && (
+        {(person.photo ?? person.avatar) && (
           <Reveal
             direction="right"
             delay={120}
             className="relative mx-auto w-full max-w-55 overflow-hidden rounded-2xl border border-border shadow-lg sm:max-w-70 md:mx-0 md:max-w-none"
           >
-            <img
-              src={person.avatar}
+            <Image
+              src={(person.photo ?? person.avatar)!}
               alt={person.name}
+              width={900}
+              height={1200}
+              sizes="(min-width: 768px) 400px, 280px"
               className="aspect-3/4 w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
             />
           </Reveal>
