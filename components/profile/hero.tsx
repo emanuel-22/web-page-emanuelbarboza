@@ -70,7 +70,9 @@ export function Hero({ name, headline }: HeroProps) {
       id="inicio"
       className="relative flex min-h-screen items-center overflow-hidden bg-background"
     >
-      <div className="absolute inset-0 z-0">
+      {/* In light mode the network fades out toward the center, so the name
+          and the video sit on a clean background. */}
+      <div className="absolute inset-0 z-0 [mask-image:radial-gradient(ellipse_65%_60%_at_50%_50%,transparent_15%,black_75%)] dark:[mask-image:none]">
         <ParticlesBackground />
       </div>
 
@@ -122,11 +124,6 @@ export function Hero({ name, headline }: HeroProps) {
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-8 z-10 flex justify-center">
-        <div className="flex h-9 w-5 items-start justify-center rounded-full border border-border/70 p-1.5">
-          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground" />
-        </div>
-      </div>
     </section>
   );
 }
